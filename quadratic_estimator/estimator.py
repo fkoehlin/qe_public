@@ -22,6 +22,12 @@ including the factor 1/2:
     dp   = F^-1 q
     W_al = sum_b (F^-1)_ab 1/2 Tr[C^-1 C_b C^-1 C_l]
 
+(Hu & White 2001, Eqs. 35-36; Lin et al. 2012, Eq. 21; Koehlinger et al. 2016,
+Eqs. 11-15). The step size `step` is the lambda of Hu & White's Eq. (35).
+Koehlinger et al. (2016, Eq. 47) and the old code used one derivative C_l summed
+over all redshift pairs and band types; here W has one column per (type, pair, l),
+and summing those columns gives the old version.
+
 Because C_a is block sparse, the traces are summed block by block with the
 blocks of G = C^-1:  1/2 Tr[G (E_pq x S_a) G (E_rs x S_b)] = 1/2 Tr[G_sp S_a G_qr S_b].
 """

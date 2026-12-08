@@ -9,6 +9,9 @@ It is expanded in the angle phi of the multipole vector l as
     |W(l)|^2 ~ w0(l) + w4(l) cos(4 phi)    (w8 and higher are dropped),
 
 so w0 = <|W|^2> and w4 = 2 <|W|^2 cos(4 phi)>, averaged over phi.
+
+This is Eq. (11) of Hu & White (2001), W^2 = sum_n w_n cos(n phi_l): the w_n are
+signed Fourier coefficients. Their Fig. 2 is a log plot and so shows |w_n|.
 """
 import numpy as np
 

@@ -13,6 +13,12 @@ sin(8 phi) J8. They follow from gamma(l) = exp(2 i phi_l) (E(l) + i B(l)):
 I_ab is twice the angular transform of the E/B response, Q_ab is the same for
 the response multiplied by cos(4 phi_l) (the w4 part of the pixel window).
 
+This is Eq. (12) of Hu & White (2001), int l dl/(4 pi) C_l [...], with
+C_l = 2 pi p / (l (l + 1)), and Eq. (10) of Koehlinger et al. (2016). The I and Q
+matrices are Eqs. (29)-(34) of Koehlinger et al. (2016); Hu & White (2001) have
+a misprint in Q^BB_22 (-c8 J8 instead of +c8 J8, see Lin et al. 2012).
+tests/test_window_and_signal.py derives all elements independently.
+
 A band matrix is the sum of these contributions over all integer l in the band.
 The full matrix is ordered as (g1 of all pixels, g2 of all pixels).
 """
