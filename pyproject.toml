@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quadratic_estimator"
+version = "2.0.0"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "astropy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["quadratic_estimator"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::scipy.linalg.LinAlgWarning"]
