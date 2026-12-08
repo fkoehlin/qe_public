@@ -42,7 +42,7 @@ All redshift bins are fitted jointly. Files per band type `<EE, BB, EB>` and red
 * `all_estimates.dat` -- parameters after each iteration
 * `estimate.npz` -- final parameters (used for a later band window run with `optimize = False`)
 * `pixels_z<i>.dat` -- the pixelised shear and noise per redshift bin
-* `band_window_matrix_nell<n>.npz` -- full band window matrix: rows are all parameters, columns all (type, pair, l) combinations
+* `band_window_matrix_nell<n>.npz` -- full band window matrix (Eqs. 25-28 of Köhlinger et al. 2017): rows are all parameters, columns all (type, pair, l) combinations. It is evaluated at the multipole nodes only; to predict band powers, interpolate it to all integer l and use <B_A> = sum_l sum_(type, pair) W_A(type, pair, l) l(l+1)C(type, pair, l)/(2pi) (their Eq. 10)
 * `band_window_matrix_<type>_z<i>xz<j>_nell<n>.dat` -- the block for the same band type and pair, at the multipoles in `multipole_nodes_for_band_window_functions_nell<n>.dat`
 
 ## Changes in version 2
