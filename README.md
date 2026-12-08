@@ -38,7 +38,7 @@ All redshift bins are fitted jointly. Files per band type `<EE, BB, EB>` and red
 
 * `band_powers_<type>_z<i>xz<j>.dat` -- columns: naive band centre, l_min, l_max, band power l(l+1)C_l/(2pi), Fisher error
 * `multipoles_<type>.dat` -- band centres and limits
-* `fisher_matrix.dat`, `band_power_covariance.dat` -- joint Fisher matrix (normalised as Eq. 20 of Hu & White 2001) and its inverse for all parameters; the order is listed in the header and in `parameters.txt`
+* `fisher_matrix.dat`, `band_power_covariance.dat` -- joint Fisher matrix (normalised as Eq. 36 of Hu & White 2001) and its inverse for all parameters; the order is listed in the header and in `parameters.txt`
 * `all_estimates.dat` -- parameters after each iteration
 * `estimate.npz` -- final parameters (used for a later band window run with `optimize = False`)
 * `pixels_z<i>.dat` -- the pixelised shear and noise per redshift bin
@@ -50,7 +50,7 @@ All redshift bins are fitted jointly. Files per band type `<EE, BB, EB>` and red
 Version 2 is a rewrite of the version used in the papers (commit `cf8d5ae`). It fixes these errors:
 
 * The joint tomographic covariance is used again. Commit `169ded2` fitted every redshift bin pair separately with the covariance of a single bin, which is wrong for cross-correlations.
-* The EB signal matrix had a typo in one term (`Q_12 = 2*J0*+2*c8*J8` instead of `2*J0 + 2*c8*J8`).
+* The EB signal matrix had a stray `*` instead of `+` in `Q_12`: `2*J0*+2*c8*J8`, which Python evaluates as 4·J0·c8·J8, instead of `2*J0 + 2*c8*J8`. This only affects runs that fit EB, mainly the highest bands.
 * The window moment w4 was used as an absolute value. It is negative below the pixel scale.
 * Convergence compared each estimate with the one two iterations before.
 * The per-pixel estimate of sigma_int had wrong units and normalisation.
